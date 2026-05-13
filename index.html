@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maged — موقعك = مستقبلك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #050508;
+    --dark: #0d0d18;
+    --card: #12121f;
+    --border: #1e1e35;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --font-head: 'Cairo', sans-serif;
+    --font-body: 'Tajawal', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,5,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-head);
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--text); }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+    top: 30%; left: 20%;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 100px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 .hl {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  h1 .hl2 {
+    background: linear-gradient(135deg, var(--accent3), #ef4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.85rem 2.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(0,229,255,0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.85rem 2.2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── WHY YOU NEED A WEBSITE ── */
+  #why { background: var(--dark); }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .pain-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .pain-card:hover { border-color: rgba(0,229,255,0.4); transform: translateY(-4px); }
+  .pain-card:hover::before { opacity: 1; }
+
+  .pain-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .pain-title {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .pain-text { color: var(--muted); font-size: 0.95rem; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--black); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px rgba(0,229,255,0.1);
+  }
+  .service-card:hover { border-color: rgba(0,229,255,0.5); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+  .service-badge {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: var(--accent);
+    color: var(--black);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.2rem 0.7rem;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  .service-icon-wrap {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+
+  .service-name {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+  .service-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  .service-features { list-style: none; }
+  .service-features li {
+    font-size: 0.9rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text);
+  }
+  .service-features li:last-child { border-bottom: none; }
+  .service-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #process { background: var(--dark); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    position: relative;
+  }
+
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .step:hover { transform: translateY(-4px); border-color: rgba(0,229,255,0.3); }
+
+  .step-num {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    box-shadow: 0 0 20px rgba(0,229,255,0.25);
+  }
+
+  .step-title {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .step-text { color: var(--muted); font-size: 0.9rem; }
+
+  /* ── COMPARISON ── */
+  #compare { background: var(--black); }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .compare-table th {
+    padding: 1.2rem 1.5rem;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  .compare-table th:first-child { text-align: right; }
+  .compare-table th:nth-child(2) { background: rgba(239,68,68,0.1); color: #ef4444; }
+  .compare-table th:nth-child(3) { background: rgba(0,229,255,0.1); color: var(--accent); }
+
+  .compare-table td {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .compare-table td:first-child { text-align: right; color: var(--text); }
+  .compare-table td:nth-child(2) { background: rgba(239,68,68,0.03); color: #ef4444; }
+  .compare-table td:nth-child(3) { background: rgba(0,229,255,0.03); color: var(--accent); }
+  .compare-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .check { font-size: 1.2rem; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--dark); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+
+  .stars { color: var(--accent3); font-size: 1.1rem; margin-bottom: 1rem; }
+  .review-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    line-height: 1.8;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: var(--border);
+  }
+  .reviewer-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .reviewer-title { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--black);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #cta::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .cta-inner {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  .cta-sub { color: var(--muted); font-size: 1.1rem; margin-bottom: 2.5rem; }
+
+  .cta-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin-top: 3rem;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .form-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    width: 100%;
+    transition: border-color 0.2s;
+    text-align: right;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.1);
+  }
+  .form-input::placeholder { color: var(--muted); }
+
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: white;
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 0 30px rgba(124,58,237,0.3);
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    background: var(--dark);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 0;
+    opacity: 0.3;
+  }
+
+  /* ── FLOATING WHATSAPP ── */
+  .float-wa {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    background: #25D366;
+    color: white;
+    border-radius: 50px;
+    padding: 0.8rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 4px 30px rgba(37,211,102,0.4);
+    z-index: 200;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .float-wa:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(37,211,102,0.5); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .compare-table { font-size: 0.8rem; }
+    .compare-table th, .compare-table td { padding: 0.8rem; }
+    .float-wa span { display: none; }
+    .float-wa { padding: 1rem; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ma<span>ged</span></div>
+  <div class="nav-links">
+    <a href="#why">لماذا موقع؟</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#process">كيف نعمل</a>
+    <a href="#testimonials">آراء العملاء</a>
+    <a href="#cta" class="nav-cta">ابدأ الآن</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    متاح لمشاريع جديدة الآن
+  </div>
+
+  <h1>
+    موقعك على الإنترنت<br>
+    هو <span class="hl">أقوى موظف</span><br>
+    بتملكه — <span class="hl2">يشتغل 24/7</span>
+  </h1>
+
+  <p class="hero-sub">
+    بناني مواقع احترافية تحوّل الزوار لعملاء حقيقيين.
+    تصميم يبهر، سرعة تحتوي، ونتائج تثبت نفسها.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#cta" class="btn-primary">🚀 ابدأ مشروعك اليوم</a>
+    <a href="#services" class="btn-outline">استكشف الخدمات ←</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">+50</span>
+      <span class="stat-label">موقع أُطلق بنجاح</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">رضا العملاء</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">7 أيام</span>
+      <span class="stat-label">متوسط وقت التسليم</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">دعم فني</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">لماذا تحتاج موقعاً؟</span>
+      <h2 class="section-title">بدون موقع —<br>مشروعك غير موجود</h2>
+      <p class="section-sub">
+        في عالم يبحث فيه ٩٣٪ من الناس عن أي خدمة أو منتج على الإنترنت أولاً،
+        الغياب الرقمي = خسارة عملاء حقيقية كل يوم.
+      </p>
+    </div>
+
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <span class="pain-icon">😰</span>
+        <div class="pain-title">منافسيك موجودون — وأنت لأ!</div>
+        <p class="pain-text">كل يوم بدون موقع، عملاؤك المحتملون يذهبون لمنافس يملك حضوراً رقمياً أقوى.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">💸</span>
+        <div class="pain-title">إعلانات بدون وجهة = أموال مهدرة</div>
+        <p class="pain-text">تصرف على سوشيال ميديا ولكن مفيش مكان يتحول فيه الاهتمام لشراء فعلي.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🤔</span>
+        <div class="pain-title">لا مصداقية بدون موقع</div>
+        <p class="pain-text">٧٥٪ من الناس يحكمون على مصداقية الشركة من موقعها. بدون موقع = لا ثقة.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">⏰</span>
+        <div class="pain-title">وقتك يضيع في الردود</div>
+        <p class="pain-text">الموقع يجيب على أسئلة العملاء، يعرض خدماتك، ويستقبل طلبات — وأنت نايم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">خدماتنا</span>
+      <h2 class="section-title">كل ما تحتاجه<br>في مكان واحد</h2>
+      <p class="section-sub">من الفكرة للإطلاق — نصمم، نطوّر، ونسلّم موقعاً يفخر به مشروعك.</p>
+    </div>
+
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon-wrap">🎯</div>
+        <div class="service-name">لاندينج بيج احترافية</div>
+        <p class="service-desc">صفحة واحدة تحوّل الزائر لعميل. مثالية للإعلانات والعروض.</p>
+        <ul class="service-features">
+          <li>تصميم مميز ومقنع</li>
+          <li>سرعة تحميل عالية</li>
+          <li>متوافقة مع كل الأجهزة</li>
+          <li>نموذج تواصل وإجراء واضح</li>
+          <li>تسليم في 3-5 أيام</li>
+        </ul>
+      </div>
+
+      <div class="service-card featured">
+        <div class="service-badge">الأكثر طلباً</div>
+        <div class="service-icon-wrap" style="background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.3);">🏪</div>
+        <div class="service-name">موقع شركة أو متجر</div>
+        <p class="service-desc">موقع متكامل يمثل مشروعك باحترافية ويبني ثقة العملاء.</p>
+        <ul class="service-features">
+          <li>تصميم على حسب هويتك</li>
+          <li>صفحات متعددة ومحتوى ثري</li>
+          <li>متجر إلكتروني (اختياري)</li>
+          <li>لوحة تحكم سهلة</li>
+          <li>SEO أساسي مدمج</li>
+          <li>تسليم في 7-14 يوم</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-wrap" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.2);">⚡</div>
+        <div class="service-name">تطوير وتحسين موقع قائم</div>
+        <p class="service-desc">عندك موقع بطيء أو قديم؟ نحوّله لتجربة مذهلة تُبهر عملاءك.</p>
+        <ul class="service-features">
+          <li>تحسين سرعة الموقع</li>
+          <li>تحديث التصميم الكامل</li>
+          <li>إصلاح الأخطاء والمشاكل</li>
+          <li>إضافة ميزات جديدة</li>
+          <li>تقرير أداء شامل</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-tag">كيف نعمل</span>
+      <h2 class="section-title">٤ خطوات بس — وموقعك جاهز</h2>
+      <p class="section-sub" style="margin:0 auto 3.5rem;">عملية واضحة وبسيطة من أول يوم لآخر يوم، بدون تعقيد.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">١</div>
+        <div class="step-title">نتكلم ونفهم</div>
+        <p class="step-text">استشارة مجانية نفهم فيها مشروعك وأهدافك وما تحتاجه بالظبط.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٢</div>
+        <div class="step-title">نصمم ونخطط</div>
+        <p class="step-text">نقدم لك wireframe وتصميم أولي تراه وتعدّل عليه قبل التنفيذ.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٣</div>
+        <div class="step-title">نطوّر ونبني</div>
+        <p class="step-text">تنفيذ احترافي بأحدث التقنيات مع تحديثات منتظمة طول الوقت.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">٤</div>
+        <div class="step-title">نسلّم ونتابع</div>
+        <p class="step-text">تسليم موقع شغال ١٠٠٪ مع تدريب ودعم فني لو احتجت أي تعديل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">لماذا أنا؟</span>
+      <h2 class="section-title">الفرق واضح جداً</h2>
+      <p class="section-sub">مقارنة بين العمل معي وبين البدائل الأخرى</p>
+    </div>
+
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>الميزة</th>
+            <th>قوالب جاهزة / Wix</th>
+            <th>✦ احترف ويب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تصميم فريد خاص بيك</td>
+            <td class="check">✗ شبه كل المواقع</td>
+            <td class="check">✓ 100% فريد</td>
+          </tr>
+          <tr>
+            <td>سرعة تحميل عالية</td>
+            <td class="check">✗ ثقيلة وبطيئة</td>
+            <td class="check">✓ محسّن للسرعة</td>
+          </tr>
+          <tr>
+            <td>تحكم كامل في الموقع</td>
+            <td class="check">✗ محدود جداً</td>
+            <td class="check">✓ ملكيتك الكاملة</td>
+          </tr>
+          <tr>
+            <td>دعم فني مستمر</td>
+            <td class="check">✗ دعم آلي فقط</td>
+            <td class="check">✓ تواصل مباشر</td>
+          </tr>
+          <tr>
+            <td>SEO ومحركات البحث</td>
+            <td class="check">✗ أساسي جداً</td>
+            <td class="check">✓ مدمج ومحسّن</td>
+          </tr>
+          <tr>
+            <td>اشتراكات شهرية</td>
+            <td class="check">✗ تدفع كل شهر</td>
+            <td class="check">✓ ادفع مرة واحدة</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-tag">آراء العملاء</span>
+      <h2 class="section-title">كلام حقيقي من عملاء حقيقيين</h2>
+      <p class="section-sub" style="margin: 0 auto 3.5rem;">النتائج بتتكلم عن نفسها</p>
+    </div>
+
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"صراحة فاجأني التسليم السريع والتصميم الرائع. الموقع حوّل صفحتنا من مجرد بيزنس للوكالة الأولى في المنطقة على جوجل."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨‍💼</div>
+          <div>
+            <div class="reviewer-name">أحمد السيد</div>
+            <div class="reviewer-title">صاحب وكالة تسويق</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"كنت خايف إن الموقع هياخد وقت طويل، بس اتسلمت في ٥ أيام بس. وشغال ممتاز على الموبايل والكمبيوتر. شكراً جداً!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩‍💻</div>
+          <div>
+            <div class="reviewer-name">منى رضا</div>
+            <div class="reviewer-title">فريلانسر ومدربة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"المتجر الإلكتروني غيّر حياتنا. من أول أسبوع بدأنا نستقبل طلبات أونلاين. أفضل استثمار عملناه في الشركة."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">🏪</div>
+          <div>
+            <div class="reviewer-name">خالد العمري</div>
+            <div class="reviewer-title">مؤسس متجر أزياء</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span class="section-tag">ابدأ اليوم</span>
+      <h2 class="cta-title">
+        جاهز تحوّل<br>
+        <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">فكرتك لواقع؟</span>
+      </h2>
+      <p class="cta-sub">استشارة أولى مجانية — بدون أي التزام. بس احكيلي عن مشروعك.</p>
+
+      <div class="cta-box">
+        <div class="contact-form">
+          <input class="form-input" type="text" placeholder="اسمك الكريم" />
+          <input class="form-input" type="tel" placeholder="رقم واتساب أو تليفون" />
+          <input class="form-input" type="text" placeholder="ما طبيعة مشروعك؟" />
+          <select class="form-input" style="cursor:pointer; color: black;">
+            <option value="" disabled selected>نوع الموقع المطلوب</option>
+            <option>لاندينج بيج</option>
+            <option>موقع شركة</option>
+            <option>متجر إلكتروني</option>
+            <option>تطوير موقع قائم</option>
+            <option>غير محدد — محتاج استشارة</option>
+          </select>
+          <button class="submit-btn" onclick="handleSubmit()">
+             ابعت طلبك — الاستشارة مجانية
+          </button>
+        </div>
+        <p style="color:var(--muted);font-size:0.82rem;margin-top:1.2rem;text-align:center;">
+          🔒 بياناتك آمنة تماماً — هنتواصل معاك خلال ٢٤ ساعة
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Maged — كل الحقوق محفوظة</p>
+  <p style="margin-top:0.5rem;">صُنع من قبل Maged</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" href="https://wa.me/2001227751646" target="_blank">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>تواصل معنا</span>
+</a>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const inputs = document.querySelectorAll('.form-input');
+    const name = inputs[0].value.trim();
+    const phone = inputs[1].value.trim();
+    const project = inputs[2].value.trim();
+    const type = inputs[3].value;
+
+    if (!name || !phone) {
+      alert('من فضلك اكتب اسمك ورقمك الأول!');
+      return;
+    }
+
+    const msg = `مرحباً Maged! 👋\n\nاسمي: ${name}\nرقمي: ${phone}\nمشروعي: ${project || 'لم يُحدد'}\nنوع الموقع: ${type || 'لم يُحدد'}\n\nمحتاج استشارة مجانية 🙏`;
+    const url = `https://wa.me/2001227751646?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '✅ تم! هيفتحلك واتساپ دلوقتي';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+  }
+
+  // Smooth parallax on hero glow
+  document.addEventListener('mousemove', (e) => {
+    const glow = document.querySelector('.hero-glow');
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    glow.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+  });
+</script>
+</body>
+</html>
